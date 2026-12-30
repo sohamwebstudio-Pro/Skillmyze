@@ -4,8 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0717">
+<meta name="theme-color" content="#090611">
 <title>SKILLORA — Learn. Grow. Succeed.</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -17,14 +18,21 @@
   --surface2:#1b1230;
   --purple:#925cff;
   --purple2:#b18aff;
-  --light:#e8dcff;
   --muted:#a79bb9;
   --white:#fff;
   --border:rgba(185,145,255,.17);
   --green:#32d69a;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
 html{scroll-behavior:smooth}
+
 body{
   font-family:'DM Sans',sans-serif;
   background:var(--bg);
@@ -32,172 +40,368 @@ body{
   line-height:1.6;
   overflow-x:hidden;
 }
+
 button,input{font:inherit}
 button{cursor:pointer}
+button:focus,a:focus{outline:none}
+button:focus-visible,a:focus-visible{
+  outline:2px solid var(--purple2);
+  outline-offset:3px;
+}
 a{text-decoration:none;color:inherit}
 .container{width:min(1120px,91%);margin:auto}
 .hidden{display:none!important}
 
 /* NAVIGATION */
 nav{
-  position:sticky;top:0;z-index:50;
+  position:sticky;
+  top:0;
+  z-index:50;
   background:rgba(9,6,17,.88);
   backdrop-filter:blur(18px);
   border-bottom:1px solid var(--border);
 }
 .nav-inner{
-  min-height:72px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
 .logo{
-  font-family:'Outfit',sans-serif;font-size:25px;
-  font-weight:900;letter-spacing:1px;
+  font-family:'Outfit',sans-serif;
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:1px;
 }
 .logo span{color:var(--purple2)}
-.nav-links{display:flex;align-items:center;gap:27px;color:#c9bdd9;font-size:14px}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:27px;
+  color:#c9bdd9;
+  font-size:14px;
+}
 .nav-links a:hover{color:white}
 .nav-cta,.primary-btn{
-  border:0;border-radius:12px;padding:13px 21px;
+  border:0;
+  border-radius:12px;
+  padding:13px 21px;
   background:linear-gradient(135deg,#9b63ff,#7140d9);
-  color:white;font-weight:800;
+  color:white;
+  font-weight:800;
   box-shadow:0 8px 28px rgba(130,75,255,.2);
   transition:.25s;
 }
-.nav-cta:hover,.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
-.menu-btn{display:none;background:none;border:0;color:white;font-size:22px}
+.nav-cta:hover,.primary-btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.12);
+}
+.menu-btn{
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:22px;
+}
 
 /* HERO */
 .hero{
-  min-height:580px;display:flex;align-items:center;
-  position:relative;overflow:hidden;
+  min-height:580px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
   background:
     radial-gradient(ellipse at 78% 40%,rgba(119,65,218,.22),transparent 45%),
     radial-gradient(ellipse at 10% 80%,rgba(81,45,140,.16),transparent 40%);
 }
 .hero-content{max-width:760px;padding:95px 0}
 .eyebrow{
-  display:inline-flex;align-items:center;gap:9px;
-  color:#d7c2ff;background:rgba(146,92,255,.12);
-  border:1px solid var(--border);padding:8px 14px;
-  border-radius:30px;font-size:12px;font-weight:800;
-  letter-spacing:1.2px;text-transform:uppercase;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:#d7c2ff;
+  background:rgba(146,92,255,.12);
+  border:1px solid var(--border);
+  padding:8px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
 }
 .hero h1{
   font-family:'Outfit',sans-serif;
   font-size:clamp(42px,7vw,76px);
-  line-height:1.06;letter-spacing:-2px;
+  line-height:1.06;
+  letter-spacing:-2px;
   margin:25px 0 20px;
 }
 .hero h1 span{
   background:linear-gradient(90deg,#c6a7ff,#8d58f4);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-.hero p{max-width:590px;color:var(--muted);font-size:17px}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.hero p{
+  max-width:590px;
+  color:var(--muted);
+  font-size:17px;
+}
+.hero-actions{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:32px;
+}
 .secondary-btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid var(--border);border-radius:12px;
-  padding:12px 20px;color:#e5d9f6;font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 20px;
+  color:#e5d9f6;
+  font-weight:700;
   background:rgba(255,255,255,.025);
 }
 .secondary-btn:hover{background:rgba(255,255,255,.07)}
-.hero-stats{display:flex;gap:35px;margin-top:48px;flex-wrap:wrap}
-.stat strong{display:block;font-family:'Outfit';font-size:23px}
-.stat span{font-size:12px;color:var(--muted)}
+.hero-stats{
+  display:flex;
+  gap:35px;
+  margin-top:48px;
+  flex-wrap:wrap;
+}
+.stat strong{
+  display:block;
+  font-family:'Outfit';
+  font-size:23px;
+}
+.stat span{
+  font-size:12px;
+  color:var(--muted);
+}
 
 /* SECTIONS */
 section{padding:82px 0}
-.section-heading{text-align:center;margin-bottom:40px}
+.section-heading{
+  text-align:center;
+  margin-bottom:40px;
+}
 .section-heading .mini{
-  color:var(--purple2);font-size:12px;font-weight:800;
-  letter-spacing:2px;text-transform:uppercase;
+  color:var(--purple2);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
 .section-heading h2{
-  font-family:'Outfit';font-size:clamp(29px,4vw,43px);
+  font-family:'Outfit';
+  font-size:clamp(29px,4vw,43px);
   margin:10px 0;
 }
-.section-heading p{color:var(--muted);max-width:600px;margin:auto}
+.section-heading p{
+  color:var(--muted);
+  max-width:600px;
+  margin:auto;
+}
+
+/* COURSES */
 .courses-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
 .course-card{
-  position:relative;background:linear-gradient(145deg,#1a112a,#100b19);
-  border:1px solid var(--border);border-radius:20px;
-  padding:25px;display:flex;flex-direction:column;
-  min-height:270px;transition:.25s;
+  position:relative;
+  background:linear-gradient(145deg,#1a112a,#100b19);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  min-height:270px;
+  transition:.25s;
 }
 .course-card:hover{
-  transform:translateY(-5px);border-color:rgba(174,130,255,.5);
+  transform:translateY(-5px);
+  border-color:rgba(174,130,255,.5);
   box-shadow:0 18px 45px rgba(0,0,0,.25);
 }
 .course-icon{
-  width:48px;height:48px;border-radius:14px;
-  display:grid;place-items:center;
-  background:rgba(146,92,255,.15);color:#c6a7ff;font-size:20px;
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:rgba(146,92,255,.15);
+  color:#c6a7ff;
+  font-size:20px;
   margin-bottom:19px;
 }
-.course-card h3{font-family:'Outfit';font-size:19px;line-height:1.3}
-.course-card p{color:var(--muted);font-size:13px;margin-top:9px}
+.course-card h3{
+  font-family:'Outfit';
+  font-size:19px;
+  line-height:1.3;
+}
+.course-card p{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:9px;
+}
 .course-bottom{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;margin-top:auto;padding-top:24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:auto;
+  padding-top:24px;
 }
-.price{font-family:'Outfit';font-size:24px;font-weight:800}
-.price small{font-size:11px;color:var(--muted);font-weight:500}
+.price{
+  font-family:'Outfit';
+  font-size:24px;
+  font-weight:800;
+}
+.price small{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:500;
+}
 .enrol-btn{
-  border:0;border-radius:10px;padding:11px 15px;
-  background:#8c55ef;color:white;font-size:12px;font-weight:800;
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  background:#8c55ef;
+  color:white;
+  font-size:12px;
+  font-weight:800;
+  transition:.2s;
 }
-.enrol-btn:hover{background:#a77aff}
+.enrol-btn:hover{
+  background:#a77aff;
+  transform:translateY(-2px);
+}
 
-/* FEATURE / ABOUT */
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+/* FEATURES */
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
 .feature{
-  padding:24px;border:1px solid var(--border);
-  background:var(--surface);border-radius:17px;
+  padding:24px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:17px;
 }
-.feature i{color:var(--purple2);font-size:22px;margin-bottom:15px}
-.feature h3{font-family:'Outfit';font-size:18px;margin-bottom:7px}
-.feature p{font-size:13px;color:var(--muted)}
+.feature i{
+  color:var(--purple2);
+  font-size:22px;
+  margin-bottom:15px;
+}
+.feature h3{
+  font-family:'Outfit';
+  font-size:18px;
+  margin-bottom:7px;
+}
+.feature p{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* ABOUT */
 .about-panel{
-  border:1px solid var(--border);border-radius:24px;
+  border:1px solid var(--border);
+  border-radius:24px;
   background:linear-gradient(130deg,#1d1232,#100b19);
-  padding:45px;display:grid;grid-template-columns:1.2fr .8fr;
-  gap:35px;align-items:center;
+  padding:45px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:35px;
+  align-items:center;
 }
-.about-panel h2{font-family:'Outfit';font-size:35px;line-height:1.2;margin:12px 0}
+.about-panel h2{
+  font-family:'Outfit';
+  font-size:35px;
+  line-height:1.2;
+  margin:12px 0;
+}
 .about-panel p{color:var(--muted)}
 .about-side{
-  background:rgba(146,92,255,.1);border:1px solid var(--border);
-  border-radius:18px;padding:25px;
+  background:rgba(146,92,255,.1);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
 }
-.about-side strong{display:block;font-family:'Outfit';font-size:25px;color:#d6bdff}
-.about-side span{font-size:13px;color:var(--muted)}
+.about-side strong{
+  display:block;
+  font-family:'Outfit';
+  font-size:25px;
+  color:#d6bdff;
+}
+.about-side span{
+  font-size:13px;
+  color:var(--muted);
+}
 
 /* FAQ */
 .faq-list{max-width:760px;margin:auto}
 details{
-  border:1px solid var(--border);background:var(--surface);
-  border-radius:13px;padding:17px 19px;margin-bottom:12px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:13px;
+  padding:17px 19px;
+  margin-bottom:12px;
 }
 summary{font-weight:700;cursor:pointer}
-details p{color:var(--muted);font-size:14px;margin-top:12px}
+details p{
+  color:var(--muted);
+  font-size:14px;
+  margin-top:12px;
+}
 
 /* CONTACT */
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.contact-card{
-  padding:22px;border:1px solid var(--border);
-  border-radius:16px;background:var(--surface);
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
 }
-.contact-card i{color:var(--purple2);font-size:20px;margin-bottom:12px}
-.contact-card small{display:block;color:var(--muted)}
-.contact-card strong{font-size:14px;overflow-wrap:anywhere}
+.contact-card{
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--surface);
+}
+.contact-card i{
+  color:var(--purple2);
+  font-size:20px;
+  margin-bottom:12px;
+}
+.contact-card small{
+  display:block;
+  color:var(--muted);
+}
+.contact-card strong{
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
 
 /* FOOTER */
-footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:12px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer{
+  border-top:1px solid var(--border);
+  padding:28px 0;
+  color:var(--muted);
+  font-size:12px;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
 
-/* PAYMENT WIZARD */
+/* PAYMENT PAGES */
 #paymentApp{
   min-height:100vh;
   background:
@@ -205,111 +409,274 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
     var(--bg);
   padding-bottom:50px;
 }
-.pay-nav{border-bottom:1px solid var(--border);background:rgba(9,6,17,.9)}
+.pay-nav{
+  border-bottom:1px solid var(--border);
+  background:rgba(9,6,17,.9);
+}
 .pay-nav-inner{
-  width:min(900px,92%);margin:auto;height:72px;
-  display:flex;align-items:center;justify-content:space-between;
+  width:min(900px,92%);
+  margin:auto;
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 .back-btn{
-  border:1px solid var(--border);background:#171020;color:#e9def9;
-  padding:10px 15px;border-radius:10px;font-size:13px;font-weight:700;
+  border:1px solid var(--border);
+  background:#171020;
+  color:#e9def9;
+  padding:10px 15px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:700;
 }
 .back-btn:hover{background:#241737}
-.pay-wrap{width:min(600px,92%);margin:38px auto}
-.step-indicator{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:28px}
-.step-dot{
-  width:30px;height:30px;border-radius:50%;
-  display:grid;place-items:center;background:#21172f;
-  border:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:800;
+.pay-wrap{
+  width:min(600px,92%);
+  margin:38px auto;
 }
-.step-dot.active{background:var(--purple);border-color:var(--purple);color:white}
-.step-line{height:2px;width:42px;background:var(--border)}
+.step-indicator{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin-bottom:28px;
+}
+.step-dot{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#21172f;
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+}
+.step-dot.active{
+  background:var(--purple);
+  border-color:var(--purple);
+  color:white;
+}
+.step-line{
+  height:2px;
+  width:42px;
+  background:var(--border);
+}
 .pay-card{
   background:linear-gradient(150deg,#1b122b,#100b18);
-  border:1px solid var(--border);border-radius:22px;
+  border:1px solid var(--border);
+  border-radius:22px;
   padding:clamp(22px,5vw,34px);
   box-shadow:0 20px 70px rgba(0,0,0,.24);
 }
-.pay-title{text-align:center;margin-bottom:25px}
-.pay-title .pay-icon{
-  width:54px;height:54px;border-radius:17px;
-  display:grid;place-items:center;margin:0 auto 14px;
-  color:#d5bdff;background:rgba(146,92,255,.16);font-size:22px;
+.pay-title{
+  text-align:center;
+  margin-bottom:25px;
 }
-.pay-title h1{font-family:'Outfit';font-size:29px}
-.pay-title p{font-size:13px;color:var(--muted);margin-top:5px}
+.pay-icon{
+  width:54px;
+  height:54px;
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 14px;
+  color:#d5bdff;
+  background:rgba(146,92,255,.16);
+  font-size:22px;
+}
+.pay-title h1{
+  font-family:'Outfit';
+  font-size:29px;
+}
+.pay-title p{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:5px;
+}
 .order-box{
-  background:rgba(146,92,255,.08);border:1px solid var(--border);
-  border-radius:14px;padding:17px;margin-bottom:22px;
+  background:rgba(146,92,255,.08);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:17px;
+  margin-bottom:22px;
 }
-.order-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0}
+.order-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:13px;
+  padding:5px 0;
+}
 .order-row span:first-child{color:var(--muted)}
 .order-row strong{text-align:right}
 .order-total{
-  border-top:1px solid var(--border);margin-top:9px;padding-top:13px;
+  border-top:1px solid var(--border);
+  margin-top:9px;
+  padding-top:13px;
   font-size:16px;
 }
-.order-total strong{font-family:'Outfit';font-size:23px;color:#d4baff}
-.field-label{display:block;font-size:13px;font-weight:700;margin:17px 0 8px}
+.order-total strong{
+  font-family:'Outfit';
+  font-size:23px;
+  color:#d4baff;
+}
+.full-btn{
+  width:100%;
+  margin-top:19px;
+  padding:15px;
+  font-size:14px;
+}
+.qr-area{
+  width:220px;
+  height:220px;
+  max-width:100%;
+  border:2px dashed rgba(186,151,255,.45);
+  border-radius:17px;
+  margin:0 auto 19px;
+  background:#fff;
+  color:#4a4055;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:18px;
+  overflow:hidden;
+}
+.qr-area img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.qr-placeholder i{
+  font-size:35px;
+  color:#a38cc6;
+  margin-bottom:10px;
+}
+.qr-placeholder strong{
+  display:block;
+  font-size:13px;
+}
+.qr-placeholder small{
+  font-size:10px;
+  color:#81758e;
+}
+.upi-box{
+  border:1px solid var(--border);
+  background:#0d0915;
+  border-radius:12px;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.upi-box small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+}
+.upi-box strong{
+  font-size:14px;
+  letter-spacing:.3px;
+}
+.copy-btn{
+  border:1px solid var(--border);
+  background:#241735;
+  color:#d9c6fa;
+  padding:9px 11px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
+}
+.pay-note{
+  margin-top:16px;
+  background:rgba(50,214,154,.07);
+  border:1px solid rgba(50,214,154,.17);
+  color:#a9e9d0;
+  padding:12px;
+  border-radius:10px;
+  font-size:11px;
+}
+.secure-note{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:16px;
+}
+.success-icon{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  margin:0 auto 18px;
+  display:grid;
+  place-items:center;
+  background:rgba(50,214,154,.13);
+  color:var(--green);
+  font-size:30px;
+}
+.field-label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin:17px 0 8px;
+}
 .field{
-  width:100%;background:#0d0915;color:white;
+  width:100%;
+  background:#0d0915;
+  color:white;
   border:1px solid rgba(185,145,255,.25);
-  border-radius:11px;padding:14px 15px;outline:none;
+  border-radius:11px;
+  padding:14px 15px;
+  outline:none;
 }
 .field:focus{border-color:var(--purple)}
 .field::placeholder{color:#766b84}
-.full-btn{width:100%;margin-top:19px;padding:15px;font-size:14px}
-.qr-area{
-  width:220px;height:220px;max-width:100%;
-  border:2px dashed rgba(186,151,255,.45);
-  border-radius:17px;margin:0 auto 19px;
-  background:#fff;color:#4a4055;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:18px;overflow:hidden;
-}
-.qr-area img{width:100%;height:100%;object-fit:contain}
-.qr-area .qr-placeholder i{font-size:35px;color:#a38cc6;margin-bottom:10px}
-.qr-placeholder strong{display:block;font-size:13px}
-.qr-placeholder small{font-size:10px;color:#81758e}
-.upi-box{
-  border:1px solid var(--border);background:#0d0915;
-  border-radius:12px;padding:14px;display:flex;
-  align-items:center;justify-content:space-between;gap:10px;
-}
-.upi-box small{display:block;color:var(--muted);font-size:10px}
-.upi-box strong{font-size:14px;letter-spacing:.3px}
-.copy-btn{
-  border:1px solid var(--border);background:#241735;color:#d9c6fa;
-  padding:9px 11px;border-radius:8px;font-size:11px;font-weight:800;
-}
-.pay-note{
-  margin-top:16px;background:rgba(50,214,154,.07);
-  border:1px solid rgba(50,214,154,.17);
-  color:#a9e9d0;padding:12px;border-radius:10px;font-size:11px;
-}
-.secure-note{text-align:center;color:var(--muted);font-size:11px;margin-top:16px}
-.success-icon{
-  width:70px;height:70px;border-radius:50%;margin:0 auto 18px;
-  display:grid;place-items:center;background:rgba(50,214,154,.13);
-  color:var(--green);font-size:30px;
-}
 .whatsapp-btn{
-  width:100%;margin-top:13px;padding:15px;border:0;
-  border-radius:12px;background:#20c878;color:#052c1a;
-  font-weight:900;font-size:14px;
+  width:100%;
+  margin-top:19px;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  background:#20c878;
+  color:#052c1a;
+  font-weight:900;
+  font-size:14px;
 }
 .whatsapp-btn:hover{filter:brightness(1.08)}
-.small-back{width:100%;margin-top:12px}
-.notice{font-size:11px;color:var(--muted);text-align:center;margin-top:13px}
+.small-back{
+  width:100%;
+  margin-top:12px;
+}
+.notice{
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+  margin-top:13px;
+}
 .toast{
-  position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);
-  background:#211733;border:1px solid var(--border);
-  color:white;padding:11px 17px;border-radius:10px;
-  opacity:0;pointer-events:none;transition:.25s;z-index:100;
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translate(-50%,20px);
+  background:#211733;
+  border:1px solid var(--border);
+  color:white;
+  padding:11px 17px;
+  border-radius:10px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:100;
   font-size:13px;
 }
-.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
 
+/* MOBILE */
 @media(max-width:800px){
   .courses-grid{grid-template-columns:repeat(2,1fr)}
   .feature-grid{grid-template-columns:1fr 1fr}
@@ -319,9 +686,17 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
 @media(max-width:600px){
   .nav-inner{min-height:65px}
   .nav-links{
-    display:none;position:absolute;top:65px;left:0;right:0;
-    background:#100b19;padding:20px 5%;border-bottom:1px solid var(--border);
-    flex-direction:column;align-items:flex-start;gap:18px;
+    display:none;
+    position:absolute;
+    top:65px;
+    left:0;
+    right:0;
+    background:#100b19;
+    padding:20px 5%;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
   }
   .nav-links.open{display:flex}
   .menu-btn{display:block}
@@ -340,7 +715,10 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
   .pay-wrap{margin:24px auto}
   .pay-title h1{font-size:26px}
   .step-line{width:28px}
-  .footer-inner{flex-direction:column;text-align:center}
+  .footer-inner{
+    flex-direction:column;
+    text-align:center;
+  }
 }
 </style>
 </head>
@@ -349,9 +727,11 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
 
 <!-- MAIN WEBSITE -->
 <div id="mainSite">
+
 <nav>
   <div class="container nav-inner">
     <a class="logo" href="#home">SKILL<span>ORA</span></a>
+
     <div class="nav-links" id="navLinks">
       <a href="#home" onclick="closeMenu()">Home</a>
       <a href="#courses" onclick="closeMenu()">Courses</a>
@@ -359,25 +739,46 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
       <a href="#faq" onclick="closeMenu()">FAQ</a>
       <a href="#contact" onclick="closeMenu()">Contact</a>
     </div>
+
     <a class="nav-cta" href="#courses">Explore Courses</a>
-    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
   </div>
 </nav>
 
 <header class="hero" id="home">
   <div class="container">
     <div class="hero-content">
-      <div class="eyebrow"><i class="fa-solid fa-sparkles"></i> Your learning journey starts here</div>
+      <div class="eyebrow">
+        <i class="fa-solid fa-sparkles"></i>
+        Your learning journey starts here
+      </div>
+
       <h1>Learn Today.<br><span>Lead Tomorrow.</span></h1>
+
       <p>Explore skill-focused learning opportunities and take the next step towards your personal and professional growth with SKILLORA.</p>
+
       <div class="hero-actions">
-        <a href="#courses" class="primary-btn">Explore Courses <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#courses" class="primary-btn">
+          Explore Courses <i class="fa-solid fa-arrow-right"></i>
+        </a>
         <a href="#about" class="secondary-btn">Discover SKILLORA</a>
       </div>
+
       <div class="hero-stats">
-        <div class="stat"><strong>7</strong><span>Learning Programs</span></div>
-        <div class="stat"><strong>Learn</strong><span>At Your Own Pace</span></div>
-        <div class="stat"><strong>Grow</strong><span>With New Skills</span></div>
+        <div class="stat">
+          <strong>7</strong>
+          <span>Learning Programs</span>
+        </div>
+        <div class="stat">
+          <strong>Learn</strong>
+          <span>At Your Own Pace</span>
+        </div>
+        <div class="stat">
+          <strong>Grow</strong>
+          <span>With New Skills</span>
+        </div>
       </div>
     </div>
   </div>
@@ -388,58 +789,95 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
     <div class="section-heading">
       <div class="mini">Explore your potential</div>
       <h2>Find Your Learning Path</h2>
-      <p>Choose a program that matches your interests and goals. Select a course to view its details and continue to enrolment.</p>
+      <p>Choose a program that matches your interests and goals. Tap Enrol Now to contact us directly on WhatsApp.</p>
     </div>
 
     <div class="courses-grid">
+
       <article class="course-card">
         <div class="course-icon"><i class="fa-solid fa-user-tie"></i></div>
         <h3>PERSONAL BRANDING</h3>
         <p>Explore the foundations of building and presenting your personal identity.</p>
-        <div class="course-bottom"><div class="price">₹599 <small>one-time</small></div><button class="enrol-btn" onclick="startEnrolment(0)">Enrol Now <i class="fa-solid fa-arrow-right"></i></button></div>
+        <div class="course-bottom">
+          <div class="price">₹599 <small>one-time</small></div>
+          <button class="enrol-btn" onclick="enrolWhatsApp(0)">
+            Enrol Now <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </article>
 
       <article class="course-card">
         <div class="course-icon"><i class="fa-solid fa-comments"></i></div>
         <h3>SOFT SKILL MASTERY</h3>
         <p>Explore communication, collaboration and essential professional skills.</p>
-        <div class="course-bottom"><div class="price">₹1,299 <small>one-time</small></div><button class="enrol-btn" onclick="startEnrolment(1)">Enrol Now <i class="fa-solid fa-arrow-right"></i></button></div>
+        <div class="course-bottom">
+          <div class="price">₹1,299 <small>one-time</small></div>
+          <button class="enrol-btn" onclick="enrolWhatsApp(1)">
+            Enrol Now <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </article>
 
       <article class="course-card">
         <div class="course-icon"><i class="fa-solid fa-bullhorn"></i></div>
         <h3>DIGITAL MARKETING MASTERY</h3>
         <p>Discover key concepts and practices in digital marketing.</p>
-        <div class="course-bottom"><div class="price">₹2,359 <small>one-time</small></div><button class="enrol-btn" onclick="startEnrolment(2)">Enrol Now <i class="fa-solid fa-arrow-right"></i></button></div>
+        <div class="course-bottom">
+          <div class="price">₹2,359 <small>one-time</small></div>
+          <button class="enrol-btn" onclick="enrolWhatsApp(2)">
+            Enrol Now <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </article>
 
       <article class="course-card">
         <div class="course-icon"><i class="fa-solid fa-globe"></i></div>
         <h3>ONLINE MARKETING MASTERY</h3>
         <p>Explore online marketing approaches and digital promotion.</p>
-        <div class="course-bottom"><div class="price">₹4,130 <small>one-time</small></div><button class="enrol-btn" onclick="startEnrolment(3)">Enrol Now <i class="fa-solid fa-arrow-right"></i></button></div>
+        <div class="course-bottom">
+          <div class="price">₹4,130 <small>one-time</small></div>
+          <button class="enrol-btn" onclick="enrolWhatsApp(3)">
+            Enrol Now <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </article>
 
       <article class="course-card">
         <div class="course-icon"><i class="fa-solid fa-chart-line"></i></div>
         <h3>FINANCE MASTERY</h3>
         <p>Explore financial concepts and build your understanding of finance.</p>
-        <div class="course-bottom"><div class="price">₹8,260 <small>one-time</small></div><button class="enrol-btn" onclick="startEnrolment(4)">Enrol Now <i class="fa-solid fa-arrow-right"></i></button></div>
+        <div class="course-bottom">
+          <div class="price">₹8,260 <small>one-time</small></div>
+          <button class="enrol-btn" onclick="enrolWhatsApp(4)">
+            Enrol Now <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </article>
 
       <article class="course-card">
         <div class="course-icon"><i class="fa-solid fa-database"></i></div>
         <h3>DATA SCIENCE</h3>
         <p>Discover data science concepts and the world of data-driven learning.</p>
-        <div class="course-bottom"><div class="price">₹11,800 <small>one-time</small></div><button class="enrol-btn" onclick="startEnrolment(5)">Enrol Now <i class="fa-solid fa-arrow-right"></i></button></div>
+        <div class="course-bottom">
+          <div class="price">₹11,800 <small>one-time</small></div>
+          <button class="enrol-btn" onclick="enrolWhatsApp(5)">
+            Enrol Now <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </article>
 
       <article class="course-card">
         <div class="course-icon"><i class="fa-solid fa-robot"></i></div>
         <h3>AI DIGITAL MASTERY</h3>
         <p>Explore artificial intelligence concepts and their digital applications.</p>
-        <div class="course-bottom"><div class="price">₹16,599 <small>one-time</small></div><button class="enrol-btn" onclick="startEnrolment(6)">Enrol Now <i class="fa-solid fa-arrow-right"></i></button></div>
+        <div class="course-bottom">
+          <div class="price">₹16,599 <small>one-time</small></div>
+          <button class="enrol-btn" onclick="enrolWhatsApp(6)">
+            Enrol Now <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </article>
+
     </div>
   </div>
 </section>
@@ -451,10 +889,25 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
       <h2>A Clearer Way to Start Learning</h2>
       <p>Discover learning opportunities and take the next step at your own pace.</p>
     </div>
+
     <div class="feature-grid">
-      <div class="feature"><i class="fa-solid fa-compass"></i><h3>Explore Your Interests</h3><p>Browse different learning areas and find a program that interests you.</p></div>
-      <div class="feature"><i class="fa-solid fa-laptop"></i><h3>Digital Learning</h3><p>Access learning opportunities through an online learning experience.</p></div>
-      <div class="feature"><i class="fa-solid fa-arrow-trend-up"></i><h3>Keep Growing</h3><p>Continue exploring knowledge and developing useful skills.</p></div>
+      <div class="feature">
+        <i class="fa-solid fa-compass"></i>
+        <h3>Explore Your Interests</h3>
+        <p>Browse different learning areas and find a program that interests you.</p>
+      </div>
+
+      <div class="feature">
+        <i class="fa-solid fa-laptop"></i>
+        <h3>Digital Learning</h3>
+        <p>Access learning opportunities through an online learning experience.</p>
+      </div>
+
+      <div class="feature">
+        <i class="fa-solid fa-arrow-trend-up"></i>
+        <h3>Keep Growing</h3>
+        <p>Continue exploring knowledge and developing useful skills.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -463,10 +916,13 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
   <div class="container">
     <div class="about-panel">
       <div>
-        <div class="mini" style="color:#c6a7ff;font-weight:800;letter-spacing:2px;font-size:12px">ABOUT SKILLORA</div>
+        <div style="color:#c6a7ff;font-weight:800;letter-spacing:2px;font-size:12px">
+          ABOUT SKILLORA
+        </div>
         <h2>Make Learning Your Next Move.</h2>
         <p>SKILLORA helps visitors discover a range of learning programs across personal development, marketing, finance, data and AI. Explore the available options and choose a learning path that interests you.</p>
       </div>
+
       <div class="about-side">
         <strong>Discover. Learn. Grow.</strong>
         <span>Take your next learning step with SKILLORA.</span>
@@ -482,7 +938,424 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
       <h2>Frequently Asked Questions</h2>
       <p>Some helpful information before you enrol.</p>
     </div>
+
     <div class="faq-list">
-      <details><summary>How do I enrol in a course?</summary><p>Choose a course, select Enrol Now, review the course amount, and follow the payment instructions. After payment, submit your UTR through WhatsApp for verification.</p></details>
-      <details><summary>How can I make the payment?</summary><p>You can scan the QR code displayed on the payment page or use the Pay with UPI option. Please check the amount and UPI details before paying.</p></details>
-      <details><summary>What is a UTR number?</summary><p>A UTR is a transaction reference number provided
+      <details>
+        <summary>How do I enrol in a course?</summary>
+        <p>Choose a course and tap Enrol Now. WhatsApp will open with the course details and a ready-to-send message.</p>
+      </details>
+
+      <details>
+        <summary>How can I make the payment?</summary>
+        <p>Contact the SKILLORA team on WhatsApp for enrolment and payment instructions.</p>
+      </details>
+
+      <details>
+        <summary>What is a UTR number?</summary>
+        <p>A UTR is a transaction reference number provided by your payment app after a successful transfer.</p>
+      </details>
+
+      <details>
+        <summary>Where can I ask for help?</summary>
+        <p>Contact the SKILLORA team through WhatsApp or email using the contact details below.</p>
+      </details>
+
+      <details>
+        <summary>Who provides the courses?</summary>
+        <p>Course availability is through Skillmyze. Please check the relevant course information and terms before completing your enrolment.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <div class="mini">Get in touch</div>
+      <h2>We're Here to Help</h2>
+      <p>Have a question about enrolment or payment? Contact us.</p>
+    </div>
+
+    <div class="contact-grid">
+      <a class="contact-card" href="https://wa.me/919083946648" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i>
+        <small>WhatsApp</small>
+        <strong>+91 9083946648</strong>
+      </a>
+
+      <a class="contact-card" href="mailto:sohamwebstudio@gmail.com">
+        <i class="fa-regular fa-envelope"></i>
+        <small>Email</small>
+        <strong>sohamwebstudio@gmail.com</strong>
+      </a>
+
+      <div class="contact-card">
+        <i class="fa-solid fa-location-dot"></i>
+        <small>Location</small>
+        <strong>Kolkata, West Bengal – 700001</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <a class="logo" href="#home">SKILL<span>ORA</span></a>
+    <span>© 2026 SKILLORA. All rights reserved.</span>
+    <span>Learn. Grow. Succeed.</span>
+  </div>
+</footer>
+
+</div>
+
+<!-- PAYMENT PAGES RETAINED FOR FUTURE USE -->
+<div id="paymentApp" class="hidden">
+  <div class="pay-nav">
+    <div class="pay-nav-inner">
+      <a class="logo" href="#" onclick="returnToSite();return false">SKILL<span>ORA</span></a>
+      <button class="back-btn" onclick="goBack()">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </button>
+    </div>
+  </div>
+
+  <div class="pay-wrap">
+    <div class="step-indicator">
+      <div class="step-dot active" id="dot1">1</div>
+      <div class="step-line"></div>
+      <div class="step-dot" id="dot2">2</div>
+      <div class="step-line"></div>
+      <div class="step-dot" id="dot3">3</div>
+    </div>
+
+    <div class="pay-card" id="stepDetails">
+      <div class="pay-title">
+        <div class="pay-icon"><i class="fa-solid fa-book-open"></i></div>
+        <h1>Course Details</h1>
+        <p>Review your selected course before payment.</p>
+      </div>
+
+      <div class="order-box">
+        <div class="order-row">
+          <span>Selected course</span>
+          <strong id="detailCourse">Course Name</strong>
+        </div>
+        <div class="order-row order-total">
+          <span>Total amount</span>
+          <strong id="detailAmount">₹0</strong>
+        </div>
+      </div>
+
+      <button class="primary-btn full-btn" onclick="showStep(2)">
+        Continue to Payment <i class="fa-solid fa-arrow-right"></i>
+      </button>
+      <button class="back-btn small-back" onclick="returnToSite()">Cancel Enrolment</button>
+    </div>
+
+    <div class="pay-card hidden" id="stepPayment">
+      <div class="pay-title">
+        <div class="pay-icon"><i class="fa-solid fa-qrcode"></i></div>
+        <h1>Complete Your Payment</h1>
+        <p>Scan the QR code or pay using your UPI app.</p>
+      </div>
+
+      <div class="order-box">
+        <div class="order-row">
+          <span>Course</span>
+          <strong id="paymentCourse">Course Name</strong>
+        </div>
+        <div class="order-row order-total">
+          <span>Pay exactly</span>
+          <strong id="paymentAmount">₹0</strong>
+        </div>
+      </div>
+
+      <div class="qr-area" id="qrArea">
+        <div class="qr-placeholder">
+          <i class="fa-solid fa-qrcode"></i>
+          <strong>Your QR code goes here</strong>
+          <small>Add your payment QR image in the code.</small>
+        </div>
+      </div>
+
+      <div class="upi-box">
+        <div>
+          <small>PAYMENT UPI ID</small>
+          <strong id="upiText">9083946648@fam</strong>
+        </div>
+        <button class="copy-btn" onclick="copyUPI()">Copy</button>
+      </div>
+
+      <button class="primary-btn full-btn" onclick="payWithUPI()">
+        <i class="fa-solid fa-mobile-screen-button"></i> Pay with UPI
+      </button>
+
+      <div class="pay-note">
+        <i class="fa-solid fa-circle-info"></i>
+        After making the payment, keep your transaction reference number (UTR) ready.
+      </div>
+
+      <button class="primary-btn full-btn" onclick="showStep(3)">
+        I've Paid — Continue <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <div class="pay-card hidden" id="stepConfirm">
+      <div class="pay-title">
+        <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+        <h1>Payment Confirmation</h1>
+        <p>Enter your payment details to send a verification request.</p>
+      </div>
+
+      <div class="order-box">
+        <div class="order-row">
+          <span>Course</span>
+          <strong id="confirmCourse">Course Name</strong>
+        </div>
+        <div class="order-row order-total">
+          <span>Amount paid</span>
+          <strong id="confirmAmount">₹0</strong>
+        </div>
+      </div>
+
+      <label class="field-label" for="customerName">Your full name</label>
+      <input class="field" id="customerName" type="text" placeholder="Enter your name">
+
+      <label class="field-label" for="utrNumber">UTR / Transaction reference number</label>
+      <input class="field" id="utrNumber" type="text" placeholder="Enter your UTR number">
+
+      <button class="whatsapp-btn" onclick="submitConfirmation()">
+        <i class="fa-brands fa-whatsapp"></i> Submit on WhatsApp
+      </button>
+
+      <p class="notice">WhatsApp will open with your details filled in. Review and press Send.</p>
+
+      <button class="back-btn small-back" onclick="showStep(2)">Back to Payment</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* COURSE DATA */
+const courses = [
+  {name:"PERSONAL BRANDING",price:599},
+  {name:"SOFT SKILL MASTERY",price:1299},
+  {name:"DIGITAL MARKETING MASTERY",price:2359},
+  {name:"ONLINE MARKETING MASTERY",price:4130},
+  {name:"FINANCE MASTERY",price:8260},
+  {name:"DATA SCIENCE",price:11800},
+  {name:"AI DIGITAL MASTERY",price:16599}
+];
+
+/* CONTACT SETTINGS */
+const UPI_ID = "9083946648@fam";
+const WHATSAPP_NUMBER = "919083946648";
+const QR_IMAGE = "payment-qr.png";
+
+/* DIRECT WHATSAPP ENROLMENT */
+function enrolWhatsApp(index){
+  const course = courses[index];
+  if(!course) return;
+
+  const message =
+`Hello SKILLORA! 👋
+
+I am interested in enrolling in your course.
+
+📚 Course: ${course.name}
+💰 Course Fee: ₹${course.price.toLocaleString("en-IN")}
+
+Please share the enrolment details and payment process.
+
+Thank you!`;
+
+  const whatsappURL =
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.location.href = whatsappURL;
+}
+
+/* PAYMENT PAGE FUNCTIONS */
+let selectedCourse = null;
+let currentStep = 1;
+
+function formatPrice(amount){
+  return "₹" + Number(amount).toLocaleString("en-IN");
+}
+
+function startEnrolment(index){
+  selectedCourse = courses[index];
+  if(!selectedCourse) return;
+
+  document.getElementById("mainSite").classList.add("hidden");
+  document.getElementById("paymentApp").classList.remove("hidden");
+
+  document.getElementById("detailCourse").textContent = selectedCourse.name;
+  document.getElementById("detailAmount").textContent = formatPrice(selectedCourse.price);
+
+  document.getElementById("paymentCourse").textContent = selectedCourse.name;
+  document.getElementById("paymentAmount").textContent = formatPrice(selectedCourse.price);
+
+  document.getElementById("confirmCourse").textContent = selectedCourse.name;
+  document.getElementById("confirmAmount").textContent = formatPrice(selectedCourse.price);
+
+  setupQR();
+  showStep(1);
+}
+
+function setupQR(){
+  const area = document.getElementById("qrArea");
+  area.innerHTML = "";
+
+  const img = document.createElement("img");
+  img.src = QR_IMAGE;
+  img.alt = "SKILLORA payment QR code";
+
+  img.onerror = function(){
+    area.innerHTML = `
+      <div class="qr-placeholder">
+        <i class="fa-solid fa-qrcode"></i>
+        <strong>Your QR code goes here</strong>
+        <small>Add payment-qr.png beside index.html</small>
+      </div>`;
+  };
+
+  area.appendChild(img);
+}
+
+function showStep(step){
+  if(!selectedCourse) return;
+  currentStep = step;
+
+  document.getElementById("stepDetails").classList.toggle("hidden",step !== 1);
+  document.getElementById("stepPayment").classList.toggle("hidden",step !== 2);
+  document.getElementById("stepConfirm").classList.toggle("hidden",step !== 3);
+
+  for(let i=1;i<=3;i++){
+    document.getElementById("dot"+i).classList.toggle("active",i<=step);
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goBack(){
+  if(currentStep === 3) showStep(2);
+  else if(currentStep === 2) showStep(1);
+  else returnToSite();
+}
+
+function returnToSite(){
+  document.getElementById("paymentApp").classList.add("hidden");
+  document.getElementById("mainSite").classList.remove("hidden");
+  selectedCourse = null;
+  currentStep = 1;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function copyUPI(){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(UPI_ID)
+      .then(()=>showToast("UPI ID copied successfully"))
+      .catch(()=>fallbackCopy());
+  }else{
+    fallbackCopy();
+  }
+}
+
+function fallbackCopy(){
+  const temp = document.createElement("textarea");
+  temp.value = UPI_ID;
+  document.body.appendChild(temp);
+  temp.select();
+
+  try{
+    document.execCommand("copy");
+    showToast("UPI ID copied successfully");
+  }catch(e){
+    showToast("Please copy the UPI ID manually");
+  }
+
+  temp.remove();
+}
+
+function payWithUPI(){
+  if(!selectedCourse) return;
+
+  const params = new URLSearchParams({
+    pa:UPI_ID,
+    pn:"SKILLORA",
+    am:selectedCourse.price.toFixed(2),
+    cu:"INR",
+    tn:"SKILLORA " + selectedCourse.name
+  });
+
+  window.location.href = "upi://pay?" + params.toString();
+}
+
+function submitConfirmation(){
+  if(!selectedCourse) return;
+
+  const name = document.getElementById("customerName").value.trim();
+  const utr = document.getElementById("utrNumber").value.trim();
+
+  if(!name){
+    showToast("Please enter your full name");
+    document.getElementById("customerName").focus();
+    return;
+  }
+
+  if(!utr){
+    showToast("Please enter your UTR number");
+    document.getElementById("utrNumber").focus();
+    return;
+  }
+
+  const message =
+`Hello SKILLORA,
+
+I have made a payment and would like to submit my enrolment details.
+
+Name: ${name}
+Course: ${selectedCourse.name}
+Amount: ${formatPrice(selectedCourse.price)}
+UTR / Transaction Reference: ${utr}
+
+Please verify my payment and guide me with the next steps.
+
+Thank you.`;
+
+  const url =
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.location.href = url;
+}
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(()=>{
+    toast.classList.remove("show");
+  },2300);
+}
+
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("open");
+}
+
+function closeMenu(){
+  document.getElementById("navLinks").classList.remove("open");
+}
+</script>
+
+<div class="toast" id="toast"></div>
+</body>
+</html>
